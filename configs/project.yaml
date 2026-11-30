@@ -1,0 +1,74 @@
+# GeoTabFM project configuration
+data_path: data/raw/IndiaData2000_23_27_3_26_withECsub2021.xlsx
+processed_dir: data/processed
+interim_dir: data/interim
+
+# Sheets that contain an EC column (2000-2015 sheets have no EC; 2017 is empty)
+ec_years: [2016, 2018, 2019, 2020, 2021, 2022, 2023]
+
+# Set to a basin slug (see `python scripts/basin_card.py --list`) once the target basin is confirmed.
+# While null, `--basin target` falls back to the proxy basins of the chosen profile.
+target_basin: null
+
+# T2: a well is "high salinity" if EC exceeds this value (uS/cm)
+high_ec_threshold: 2000
+
+# Coordinates are rounded to this many decimals to define a well (site_id); 2 decimals ~ 1 km (coordinates of the same well differ slightly between years)
+site_round: 2
+
+# Spatial blocks: block size = clip(variogram range, min, max) km
+block_km_min: 10
+block_km_max: 150
+
+# T1/T2 features. Raw = as provided; engineered ones are added in data/features.py
+raw_features: [lat, lon, elevation, tmin, tmax, rain, pet, ai, dtwl_jan, dtwl_apr, dtwl_aug, dtwl_nov,
+               sand, silt, clay, pop_density, shore_km, soil_texture_raw, rock_raw, lulc, year]
+engineered_features: [rot30, rot60, rot120, rot150, dtwl_fluct, dtwl_mean, log_pop_density]
+
+# Quantiles requested from every model that can give them
+quantiles: [0.05, 0.1, 0.5, 0.9, 0.95]
+
+profiles:
+  smoke:
+    proxy_basins: [narmada]
+    n_folds: 1            # folds evaluated per split
+    seeds: [0]
+    tune_trials: 8
+    curve_sizes: [100, 500]
+    curve_repeats: 1
+    transfer_k: [0, 50]
+    transfer_repeats: 1
+    source_rows: 3000
+    tfm_estimators: 4
+  quick:
+    proxy_basins: [mahi]
+    n_folds: 5
+    seeds: [0]
+    tune_trials: 15
+    curve_sizes: [50, 100, 250, 500, 1000]
+    curve_repeats: 2
+    transfer_k: [0, 25, 50, 100, 200]
+    transfer_repeats: 2
+    source_rows: 3000
+    tfm_estimators: 4
+  full:
+    proxy_basins: [narmada, mahi]
+    n_folds: 5
+    seeds: [0, 1, 2]
+    tune_trials: 20
+    curve_sizes: [50, 100, 250, 500, 1000]
+    curve_repeats: 3
+    transfer_k: [0, 25, 50, 100, 200]
+    transfer_repeats: 3
+    source_rows: 3000
+    tfm_estimators: 4
+
+# Which models each experiment group runs
+groups:
+  baselines: [mean, ridge, idw, knn_geo, rf, lgbm_default, lgbm, xgb, catboost]
+  tfm: [tabpfn, tabpfn_ood, tabicl, tabfm, tabfm_ens]
+  curves: [lgbm_default, tabpfn, tabicl, tabfm]
+  transfer: [lgbm_default, tabpfn, tabicl, tabfm]
+  t3: [idw, lgbm, tabpfn, tabicl]
+  adapt: [tabpfn_ret_geo512, tabpfn_rand512, tabpfn_xbaug2000, tabpfn_rawfeat, lgbm_default_rawfeat,
+          tabpfn_ft, tabicl_ft_icl_only, stack_tabpfn+lgbm, tabpfn_xbft]

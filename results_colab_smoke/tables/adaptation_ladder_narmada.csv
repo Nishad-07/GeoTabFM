@@ -1,0 +1,9 @@
+rung,model,split,rmse,rmse_A0,delta,folds,fit_s
+A1-features,lgbm_default_rawfeat,S2,0.542,0.5333,0.0087,1,1.6652
+A1-features,tabpfn_rawfeat,S2,0.4997,0.494,0.0057,1,2.8193
+A1-retrieval,tabpfn_rand512,S2,0.5172,0.494,0.0232,1,0.0027
+A1-retrieval,tabpfn_ret_geo512,S2,0.5133,0.494,0.0193,1,0.0025
+A1-xbasin,tabpfn_xbaug2000,S2,0.5114,0.494,0.0174,1,4.2128
+A2-finetune,tabpfn_ft,S2,0.4942,0.494,0.0002,1,17.0773
+A3-lite-finetune,tabicl_ft_icl_only,S2,0.5049,0.5099,-0.005,1,10.1969
+A5-stacking,stack_tabpfn+lgbm,S2,0.5025,0.494,0.0085,1,8.3323

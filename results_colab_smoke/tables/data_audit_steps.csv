@@ -1,0 +1,52 @@
+step,year,rows_before,rows_after,affected,note
+load_sheet,2016,13303,13303,0,dropped cols=['S.No.']; missing cols=[]
+load_sheet,2018,12886,12886,0,dropped cols=['S.No.']; missing cols=[]
+load_sheet,2019,13539,13539,0,dropped cols=['S.No.']; missing cols=[]
+load_sheet,2020,6982,6982,0,"dropped cols=['2020 LL', 'S.No.']; missing cols=[]"
+load_sheet,2021,9043,9043,0,"dropped cols=['with 2021 LL', 'S.No.']; missing cols=[]"
+load_sheet,2022,13600,13600,0,dropped cols=['S.No.']; missing cols=[]
+load_sheet,2023,15878,15878,0,dropped cols=['S.No.']; missing cols=['rain_monthly_avg']
+drop_invalid_ec,2016,13303,13303,0,"non-numeric=0, missing=0, <=0=0"
+sentinel_-9999_to_nan,2016,13303,13303,52,values <= -999 set to NaN
+swap_lat_lon,2016,13303,13303,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2016,13303,13303,0,"e.g. (0,0) or lon=793"
+zeros_to_nan,2016,13303,13303,0,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2016,13303,13303,0,implausible for India
+drop_invalid_ec,2018,12886,12883,3,"non-numeric=0, missing=0, <=0=3"
+sentinel_-9999_to_nan,2018,12883,12883,67,values <= -999 set to NaN
+swap_lat_lon,2018,12883,12883,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2018,12883,12883,0,"e.g. (0,0) or lon=793"
+zeros_to_nan,2018,12883,12883,0,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2018,12883,12883,0,implausible for India
+drop_invalid_ec,2019,13539,13539,0,"non-numeric=0, missing=0, <=0=0"
+sentinel_-9999_to_nan,2019,13539,13539,75,values <= -999 set to NaN
+swap_lat_lon,2019,13539,13539,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2019,13539,13539,0,"e.g. (0,0) or lon=793"
+zeros_to_nan,2019,13539,13539,0,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2019,13539,13539,0,implausible for India
+drop_invalid_ec,2020,6982,6969,13,"non-numeric=0, missing=13, <=0=0"
+sentinel_-9999_to_nan,2020,6969,6969,24,values <= -999 set to NaN
+swap_lat_lon,2020,6969,6969,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2020,6969,6969,0,"e.g. (0,0) or lon=793"
+zeros_to_nan,2020,6969,6969,0,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2020,6969,6969,0,implausible for India
+drop_invalid_ec,2021,9043,9042,1,"non-numeric=0, missing=0, <=0=1"
+sentinel_-9999_to_nan,2021,9042,9042,24,values <= -999 set to NaN
+swap_lat_lon,2021,9042,9042,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2021,9042,9041,1,"e.g. (0,0) or lon=793"
+zeros_to_nan,2021,9041,9041,0,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2021,9041,9041,0,implausible for India
+drop_invalid_ec,2022,13600,13600,0,"non-numeric=0, missing=0, <=0=0"
+sentinel_-9999_to_nan,2022,13600,13600,18,values <= -999 set to NaN
+swap_lat_lon,2022,13600,13600,7,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2022,13600,13575,25,"e.g. (0,0) or lon=793"
+zeros_to_nan,2022,13575,13575,23,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2022,13575,13575,0,implausible for India
+drop_invalid_ec,2023,15878,15256,622,"non-numeric=622, missing=0, <=0=0"
+sentinel_-9999_to_nan,2023,15256,15256,0,values <= -999 set to NaN
+swap_lat_lon,2023,15256,15256,0,lat/lon columns swapped in source
+drop_out_of_bbox_coords,2023,15256,15256,0,"e.g. (0,0) or lon=793"
+zeros_to_nan,2023,15256,15256,13,"sand=silt=clay=0, rain=0, PET=0, AI=0"
+shore_given_gt_1600km_to_nan,2023,15256,15256,0,implausible for India
+dedupe_site_year,all,84566,82256,2310,"rows sharing (site_id, year) aggregated (median EC)"
+recover_blank_basin,all,82256,82256,293,"{""blank_before"": 293, ""filled_from_sub_basin"": 132, ""filled_from_nearest_neighbour"": 125, ""still_blank_set_unknown"": 36}"

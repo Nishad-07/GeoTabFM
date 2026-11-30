@@ -1,0 +1,13 @@
+basin,group,run_id,status,error
+narmada,adapt,tabpfn_xbft__T1__finetune,failed,"TabPFNLicenseError: TabPFN requires a one-time license acceptance to download
+model weights for local inference, but browser login is
+disabled (TABPFN_NO_BROWSER is set).
+
+Set the TABPFN_TOKEN environment variable with a valid API key
+obtained from https://ux.priorlabs.ai"
+narmada,tfm,tabpfn_ood__T1__S1__seed0,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)
+narmada,tfm,tabpfn_ood__T1__S2__0,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)
+narmada,tfm,tabpfn_ood__T1__S3__holdout2023,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)
+narmada,tfm,tabpfn_ood__T2__S1__seed0,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)
+narmada,tfm,tabpfn_ood__T2__S2__0,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)
+narmada,tfm,tabpfn_ood__T2__S3__holdout2023,skipped,TabPFN v3: licence/token not accepted (TabPFN requires a one-time license acceptance to download)

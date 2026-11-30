@@ -1,0 +1,16 @@
+model,context,k_shot,rmse,r2,spearman
+lgbm_default,src,0.0,0.537,-0.1088,0.2639
+lgbm_default,src+tgt,50.0,0.4947,0.0826,0.3066
+lgbm_default,tgt,50.0,0.5191,-0.0101,0.2428
+tabfm,src,0.0,0.4692,0.1538,0.3863
+tabfm,src+tgt,50.0,0.4649,0.1897,0.4032
+tabfm,tgt,50.0,0.5031,0.0513,0.2542
+tabicl,src,0.0,0.4968,0.0511,0.3658
+tabicl,src+tgt,50.0,0.4698,0.1728,0.3791
+tabicl,tgt,50.0,0.5161,0.0014,0.2528
+tabpfn,src,0.0,0.4826,0.1044,0.3842
+tabpfn,src+tgt,50.0,0.4718,0.1658,0.3966
+tabpfn,tgt,50.0,0.4977,0.0714,0.3891
+tabpfn_xbft,src,0.0,0.4826,0.1044,0.3842
+tabpfn_xbft,src+tgt,50.0,0.4691,0.175,0.396
+tabpfn_xbft,tgt,50.0,0.5003,0.0616,0.3791

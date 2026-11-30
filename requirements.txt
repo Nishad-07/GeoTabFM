@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+xgboost
+catboost
+pyarrow
+openpyxl
+matplotlib
+pyyaml
+tabulate
+pytest
+torch
+tabpfn
+tabicl
+transformers   # only for TabICL fine-tuning (A3)

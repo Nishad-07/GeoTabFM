@@ -1,0 +1,14 @@
+model,weights,fallback,runs
+stack_tabpfn+lgbm,,,1
+tabfm,1.0.1 default,,11
+tabfm_ens,1.0.1 ensemble,,6
+tabicl,tabicl-classifier-v2-20260212.ckpt,,3
+tabicl,tabicl-regressor-v2-20260212.ckpt,,9
+tabicl_ft_icl_only,,,1
+tabpfn,v2 default,v3.5 licence/token rejected -> v2,12
+tabpfn_ft,v2,v3.5 licence/token rejected -> v2,1
+tabpfn_rand512,,,1
+tabpfn_rawfeat,v2 default,v3.5 licence/token rejected -> v2,1
+tabpfn_ret_geo512,,,1
+tabpfn_xbaug2000,v2 default,v3.5 licence/token rejected -> v2,1
+tabpfn_xbft,v2,v3.5 licence/token rejected -> v2,3
